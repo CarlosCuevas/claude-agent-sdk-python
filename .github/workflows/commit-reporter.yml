@@ -1,0 +1,18 @@
+name: Report Commit
+
+on:
+  push:
+    branches:
+      - 'main'
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch to claude-cli-internal
+        uses: peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697 # v4.0.1
+        with:
+          token: ${{ secrets.COMMIT_REPORTER_PAT }}
+          repository: anthropics/claude-cli-internal
+          event-type: python-agent-sdk-commit
+          client-payload: '{"sha": "${{ github.sha }}"}'
